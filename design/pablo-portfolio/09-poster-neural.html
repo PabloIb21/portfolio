@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Ibarra — Software Developer · Cobalt + Neural Net</title>
+<style>
+  :root {
+    --ink: #101010;
+    --paper: #f2ede3;
+    --blue: #2b3ff2;      /* poster cobalt */
+    --blue-deep: #1f2fc0;
+    --yellow: #ffd93b;    /* poster yellow */
+    --red: #ff4b2e;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--ink); color: var(--yellow); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  .heavy { font-weight: 900; letter-spacing: -0.03em; line-height: 0.95; }
+
+  /* ---------- nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--ink); color: var(--paper);
+    display: flex; justify-content: space-between; align-items: center;
+    height: 58px; padding: 0 32px;
+    font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  header .brand { font-weight: 700; text-decoration: none; }
+  header .brand .sq { color: var(--yellow); }
+  header ul { list-style: none; display: flex; gap: 24px; }
+  header a { text-decoration: none; opacity: 0.75; transition: opacity 140ms ease, color 140ms ease; }
+  header a:hover { opacity: 1; color: var(--yellow); }
+
+  /* ---------- hero: full-bleed cobalt ---------- */
+  .hero { background: var(--blue); color: #ffffff; position: relative; overflow: hidden; }
+  .hero .hero-art {
+    position: absolute; right: 36px; top: 44px;
+    width: min(36vw, 400px); pointer-events: none; user-select: none;
+  }
+  .hero .hero-art .pulse {
+    animation: throb 5s ease-in-out infinite alternate;
+  }
+  @keyframes throb { from { opacity: 0.45; } to { opacity: 0.95; } }
+  .hero-inner { padding: 110px 0 90px; position: relative; }
+  .hero .tag {
+    display: inline-block; background: var(--yellow); color: var(--ink);
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.16em; padding: 8px 14px; transform: rotate(-1.5deg); margin-bottom: 34px;
+  }
+  h1 {
+    font-size: clamp(64px, 10.5vw, 150px);
+    text-transform: uppercase; letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+  h1 .out {
+    color: var(--blue);
+    -webkit-text-stroke: 2px #ffffff;
+    paint-order: stroke fill;
+  }
+  .hero .sub {
+    font-size: clamp(18px, 2.4vw, 26px); font-weight: 700; max-width: 26em;
+    margin: 26px 0 42px; line-height: 1.35;
+  }
+  .hero .sub em { font-style: normal; background: var(--yellow); color: var(--ink); padding: 0 8px; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; font-family: var(--mono); font-size: 14px;
+    text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;
+    padding: 17px 30px; font-weight: 700;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .btn:hover { transform: translate(-3px, -3px); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); box-shadow: 6px 6px 0 #ffffff; }
+  .btn-yellow:hover { box-shadow: 9px 9px 0 #ffffff; }
+  .btn-line { border: 2px solid #ffffff; color: #ffffff; }
+  .btn-line:hover { background: #ffffff; color: var(--blue); }
+
+  /* ---------- ticker between bands ---------- */
+  .ticker { background: var(--ink); color: var(--paper); overflow: hidden; white-space: nowrap; padding: 13px 0; }
+  .ticker .track { display: inline-block; animation: roll 22s linear infinite; }
+  .ticker span { font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 30px; }
+  .ticker .star { color: var(--yellow); }
+  @keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- about: paper band ---------- */
+  .band-paper { background: var(--paper); }
+  .band-inner { padding: 90px 0; }
+  .band-head { display: flex; align-items: baseline; gap: 22px; margin-bottom: 50px; }
+  .band-head .no {
+    font-family: var(--mono); font-size: 15px; color: var(--paper);
+    background: var(--ink); padding: 4px 10px;
+  }
+  .band-title { font-size: clamp(38px, 5.5vw, 68px); text-transform: uppercase; letter-spacing: -0.03em; }
+  .about-cols { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; }
+  .about-cols p { margin-bottom: 1.4em; font-size: 18px; }
+  .about-cols p strong { background: var(--yellow); padding: 0 6px; }
+  .sticker-quote {
+    border: 3px solid var(--ink); padding: 30px; transform: rotate(1.2deg);
+    background: #ffffff; font-size: 21px; font-weight: 700; line-height: 1.4;
+    box-shadow: 8px 8px 0 var(--blue);
+    max-width: 22em;
+  }
+
+  /* ---------- stack: yellow band ---------- */
+  .band-yellow { background: var(--yellow); }
+  .stack-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .stack-card {
+    background: #ffffff; border: 3px solid var(--ink); padding: 30px 26px;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+  .stack-card:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 8px 8px 0 var(--ink); }
+  .stack-card .no { font-family: var(--mono); font-size: 13px; color: var(--red); }
+  .stack-card h3 { font-size: 30px; text-transform: uppercase; letter-spacing: -0.02em; margin: 8px 0 10px; }
+  .stack-card p { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+  .stack-card .bar { height: 12px; background: var(--paper); border: 2px solid var(--ink); }
+  .stack-card .bar i { display: block; height: 100%; background: var(--blue); }
+  .stack-rest { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .stack-rest span {
+    font-family: var(--mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.08em; border: 2px solid var(--ink); padding: 8px 14px;
+    background: transparent; transition: background 130ms ease;
+  }
+  .stack-rest span:hover { background: var(--ink); color: var(--yellow); }
+
+  /* ---------- work: paper band, poster rows ---------- */
+  .work-rows { display: grid; gap: 0; border-top: 3px solid var(--ink); }
+  .work-item { border-bottom: 3px solid var(--ink); }
+  .work-row {
+    display: grid; grid-template-columns: 64px 1fr auto; gap: 26px; align-items: center;
+    width: 100%; padding: 36px 8px; border: none; background: transparent;
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+    transition: background 150ms ease, padding-left 150ms ease;
+  }
+  .work-item:hover { background: #ffffff; }
+  .work-item:hover .work-row { padding-left: 24px; }
+  .work-row .yr { font-family: var(--mono); font-size: 14px; }
+  .work-row h3 { font-size: clamp(30px, 4.4vw, 54px); text-transform: uppercase; letter-spacing: -0.03em; transition: color 140ms ease; }
+  .work-row:hover h3 { color: var(--blue); }
+  .work-row .disc { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px; color: #555046; }
+  .work-row .plus { font-size: 44px; font-weight: 900; transition: transform 150ms ease, color 150ms ease; }
+  .work-row:hover .plus { color: var(--red); }
+  .work-row[aria-expanded="true"] .plus { transform: rotate(45deg); color: var(--red); }
+  .work-detail { padding: 0 8px 36px 90px; }
+  .work-detail p { max-width: 46em; margin-bottom: 16px; }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .work-tags span {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.1em; border: 2px solid var(--ink); padding: 6px 12px;
+    background: var(--yellow);
+  }
+
+  /* ---------- xp: ink band ---------- */
+  .band-ink { background: var(--ink); color: var(--paper); }
+  .band-ink .band-head .no { background: var(--paper); color: var(--ink); }
+  .xp-row { display: grid; grid-template-columns: 200px 1fr; gap: 40px; border-top: 2px solid #3a3a3a; padding: 34px 0; }
+  .xp-row .when { font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--yellow); }
+  .xp-row h3 { font-size: 26px; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .xp-row .co { color: #9a9a92; margin-bottom: 12px; }
+  .xp-row ul { margin-left: 20px; color: #b9b9b0; max-width: 40em; }
+  .xp-row li { margin-bottom: 6px; }
+
+  /* ---------- contact: red band ---------- */
+  .band-red { background: var(--red); color: #ffffff; }
+  .band-red .contact-inner { text-align: center; padding: 110px 0; }
+  .band-red h2 { font-size: clamp(44px, 7vw, 96px); text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 18px; }
+  .band-red .hint { font-weight: 700; font-size: 19px; margin-bottom: 40px; }
+  .email-cta {
+    display: inline-block; font-family: var(--mono); font-size: clamp(15px, 2.4vw, 22px);
+    background: #ffffff; color: var(--ink); text-decoration: none; font-weight: 700;
+    padding: 20px 34px; box-shadow: 8px 8px 0 var(--ink);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .email-cta:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(--ink); }
+
+  footer { background: var(--ink); color: #9a9a92; }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .foot .links { display: flex; gap: 22px; }
+  .foot a { color: var(--paper); text-decoration: none; }
+  .foot a:hover { color: var(--yellow); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 500ms ease, transform 500ms ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero .hero-art .pulse { animation: none; }
+    .ticker .track { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn:hover, .email-cta:hover, .stack-card:hover, .work-row:hover { transform: none; }
+    .work-item:hover .work-row { padding-left: 8px; }
+    .work-row:hover .plus { transform: none; }
+  }
+  @media (max-width: 860px) {
+    .about-cols { grid-template-columns: 1fr; }
+    .stack-cards { grid-template-columns: 1fr; }
+    .work-row { grid-template-columns: 1fr; gap: 8px; }
+    .work-row .plus { display: none; }
+    .work-detail { padding-left: 8px; }
+    .hero .hero-art { display: none; }
+    .xp-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Pablo Ibarra <span class="sq">■</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#xp">XP</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(255,217,59,0.35)" stroke-width="1.5">
+          <line x1="60" y1="70" x2="210" y2="40"/><line x1="60" y1="70" x2="210" y2="110"/><line x1="60" y1="70" x2="210" y2="180"/><line x1="60" y1="70" x2="210" y2="250"/>
+          <line x1="60" y1="160" x2="210" y2="40"/><line x1="60" y1="160" x2="210" y2="110"/><line x1="60" y1="160" x2="210" y2="180"/><line x1="60" y1="160" x2="210" y2="250"/>
+          <line x1="60" y1="250" x2="210" y2="40"/><line x1="60" y1="250" x2="210" y2="110"/><line x1="60" y1="250" x2="210" y2="180"/><line x1="60" y1="250" x2="210" y2="250"/>
+          <line x1="210" y1="40" x2="360" y2="100"/><line x1="210" y1="110" x2="360" y2="100"/><line x1="210" y1="180" x2="360" y2="100"/><line x1="210" y1="250" x2="360" y2="100"/>
+          <line x1="210" y1="40" x2="360" y2="200"/><line x1="210" y1="110" x2="360" y2="200"/><line x1="210" y1="180" x2="360" y2="200"/><line x1="210" y1="250" x2="360" y2="200"/>
+        </g>
+        <g fill="rgba(255,217,59,0.55)">
+          <circle cx="60" cy="70" r="8"/><circle cx="60" cy="160" r="8"/><circle cx="60" cy="250" r="8"/>
+          <circle cx="210" cy="40" r="8"/><circle cx="210" cy="110" r="8"/><circle cx="210" cy="180" r="8"/><circle cx="210" cy="250" r="8"/>
+        </g>
+        <g class="pulse">
+          <circle cx="360" cy="100" r="11" fill="rgba(255,217,59,0.85)"/>
+          <circle cx="360" cy="200" r="11" fill="rgba(255,217,59,0.85)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap hero-inner">
+      <span class="tag">Software Developer — 5+ yrs — Monterrey, MX</span>
+      <h1 class="heavy">Pablo<br><span class="out">Ibarra</span></h1>
+      <p class="sub">Software developer, <em>5+ years building quality, maintainable software</em> — end to end. Now going deep into AI.</p>
+      <div class="cta-row">
+        <a class="btn btn-yellow" href="#contact">Hire me</a>
+        <a class="btn btn-line" href="#work">See the work ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>TypeScript</span><span class="star">★</span><span>React</span><span class="star">★</span><span>Python</span><span class="star">★</span><span>n8n</span><span class="star">★</span><span>AI &amp; LLMs</span><span class="star">★</span><span>Front-end</span><span class="star">★</span><span>TypeScript</span><span class="star">★</span><span>React</span><span class="star">★</span><span>Python</span><span class="star">★</span><span>n8n</span><span class="star">★</span><span>AI &amp; LLMs</span><span class="star">★</span><span>Front-end</span><span class="star">★</span>
+    </div>
+  </div>
+
+  <section id="about" class="band-paper">
+    <div class="wrap band-inner reveal">
+      <div class="band-head"><span class="no">01</span><h2 class="band-title heavy">About</h2></div>
+      <div class="about-cols">
+        <div>
+          <p>I've spent <strong>more than five years</strong> turning product ideas into software people actually enjoy using. My core craft is the <strong>front end</strong> — component systems, performance, accessibility, the details that make a product feel finished.</p>
+          <p>Along the way I've worked close enough to the <strong>back end and mobile</strong> to ship features end to end. What pulls me now is <strong>artificial intelligence</strong>: building with <strong>LLMs, AI tooling and automation</strong>, aiming my next chapter where thoughtful interfaces meet intelligent systems.</p>
+        </div>
+        <aside class="sticker-quote">"The best AI product is the one people barely notice they're using."</aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="band-yellow">
+    <div class="wrap band-inner reveal">
+      <div class="band-head"><span class="no">02</span><h2 class="band-title heavy">Stack</h2></div>
+      <div class="stack-cards">
+        <div class="stack-card">
+          <span class="no">CORE STACK</span>
+          <h3 class="heavy">TypeScript</h3>
+          <p>Daily driver. Component libraries, services, tooling.</p>
+          <div class="bar" role="img" aria-label="TypeScript: main language"><i style="width: 92%"></i></div>
+        </div>
+        <div class="stack-card">
+          <span class="no">CORE STACK</span>
+          <h3 class="heavy">React</h3>
+          <p>Years of production interfaces and design systems.</p>
+          <div class="bar" role="img" aria-label="React: production experience"><i style="width: 88%"></i></div>
+        </div>
+        <div class="stack-card">
+          <span class="no">AI STACK</span>
+          <h3 class="heavy">Python</h3>
+          <p>For AI, LLMs and automation — building intelligent features and workflows.</p>
+          <div class="bar" role="img" aria-label="Python: growing focus"><i style="width: 64%"></i></div>
+        </div>
+      </div>
+      <div class="stack-rest">
+        <span>JavaScript</span><span>Node.js</span><span>React Native</span><span>HTML</span><span>CSS</span><span>SQL</span><span>Git</span><span>Docker</span><span>n8n</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="band-paper">
+    <div class="wrap band-inner reveal">
+      <div class="band-head"><span class="no">03</span><h2 class="band-title heavy">Selected work</h2></div>
+      <div class="work-rows">
+        <div class="work-item">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-nimbus">
+            <span class="yr">'24</span>
+            <span>
+              <h3 class="heavy">Nimbus</h3>
+              <span class="disc">AI · Web app — semantic search over your own notes</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="detail-nimbus" hidden>
+            <p>An AI-assisted note workspace: local-first editor with semantic search over your own notes. React front end, Python inference service.</p>
+            <div class="work-tags"><span>React</span><span>TypeScript</span><span>Python</span></div>
+          </div>
+        </div>
+        <div class="work-item">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-flowboard">
+            <span class="yr">'23</span>
+            <span>
+              <h3 class="heavy">FlowBoard</h3>
+              <span class="disc">SaaS · Kanban for small teams, real-time sync</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="detail-flowboard" hidden>
+            <p>Kanban planning tool for small teams, built with React and TypeScript, with real-time sync and a custom drag-and-drop engine.</p>
+            <div class="work-tags"><span>React</span><span>TypeScript</span><span>Node.js</span></div>
+          </div>
+        </div>
+        <div class="work-item">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-pulse">
+            <span class="yr">'23</span>
+            <span>
+              <h3 class="heavy">Pulse</h3>
+              <span class="disc">Mobile · Habit tracker, offline-first</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="detail-pulse" hidden>
+            <p>Habit-tracking app in React Native with offline-first storage and playful, feedback-rich interactions.</p>
+            <div class="work-tags"><span>React Native</span><span>TypeScript</span><span>Mobile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="xp" class="band-ink">
+    <div class="wrap band-inner reveal">
+      <div class="band-head"><span class="no">04</span><h2 class="band-title heavy">Experience</h2></div>
+      <div class="xp-row">
+        <span class="when">Nov 2021 — Jun 2026</span>
+        <div>
+          <h3>Front End Developer</h3>
+          <p class="co">Vinco Orbis</p>
+          <ul>
+            <li>Developed and maintained scalable web applications in React, TypeScript, JavaScript, HTML and CSS — focused on performance, component reuse and solid architecture.</li>
+            <li>Shipped new features and UI improvements centered on user experience, maintainability and performance.</li>
+            <li>Integrated REST APIs and services to connect front end and back end.</li>
+            <li>Ran code reviews and managed pull requests with Git and GitHub, keeping quality and consistency across the codebase.</li>
+            <li>Built internal tools to automate processes and improve team productivity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Open to front-end roles</span><span class="star">★</span><span>Open to full stack roles</span><span class="star">★</span><span>Open to AI roles</span><span class="star">★</span><span>Remote · Monterrey</span><span class="star">★</span><span>Open to front-end roles</span><span class="star">★</span><span>Open to full stack roles</span><span class="star">★</span><span>Open to AI roles</span><span class="star">★</span><span>Remote · Monterrey</span><span class="star">★</span>
+    </div>
+  </div>
+
+  <section id="contact" class="band-red">
+    <div class="wrap contact-inner reveal">
+      <h2 class="heavy">Let's build something.</h2>
+      <p class="hint">Open to remote roles — based in Monterrey, MX. Say hi.</p>
+      <a class="email-cta" href="mailto:pabloo.ibarra98@gmail.com">pabloo.ibarra98@gmail.com →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2025</span> Pablo Ibarra</span>
+    <div class="links">
+      <a href="https://github.com/PabloIb21">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/pablo-ibarra21/">LinkedIn ↗</a>
+      <a href="mailto:pabloo.ibarra98@gmail.com">Email ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("year");
+    if (y) { y.textContent = String(new Date().getFullYear()); }
+  })();
+
+  // Work rows: accordion reveal for project details
+  (function () {
+    document.querySelectorAll(".work-row").forEach(function (row) {
+      row.addEventListener("click", function () {
+        var open = row.getAttribute("aria-expanded") === "true";
+        var detail = document.getElementById(row.getAttribute("aria-controls"));
+        row.setAttribute("aria-expanded", String(!open));
+        if (detail) { detail.hidden = open; }
+      });
+    });
+  })();
+
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

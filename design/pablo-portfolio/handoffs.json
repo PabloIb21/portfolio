@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "chosen": "03-poster-color.html",
+  "handoffs": {
+    "03-poster-color.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-23T05:13:17.969Z",
+      "startedAt": "2026-12-23T05:13:22.489Z",
+      "implementedAt": "2026-12-23T05:32:32.929Z",
+      "previewUrl": "http://127.0.0.1:8123/"
+    }
+  }
+}

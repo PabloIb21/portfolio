@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Ibarra — Software Developer · Editorial Ink</title>
+<style>
+  :root {
+    --paper: #f7f2e9;
+    --ink: #161310;
+    --ink-soft: #4c463d;
+    --accent: #bf3d12;
+    --accent-deep: #8f2c0c;
+    --rule: #d8d0c0;
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav .brand {
+    font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav .brand em { font-style: italic; color: var(--accent); }
+  .nav ul { list-style: none; display: flex; gap: 28px; }
+  .nav a { text-decoration: none; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .nav a:hover { color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero { border-bottom: 2px solid var(--ink); overflow: hidden; }
+  .hero-inner { padding: 96px 0 88px; position: relative; }
+  .hero .kicker {
+    font-family: var(--mono); font-size: 14px; text-transform: uppercase;
+    letter-spacing: 0.18em; color: var(--ink-soft); margin-bottom: 28px;
+  }
+  .hero .kicker b { color: var(--accent); font-weight: 700; }
+  h1 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(56px, 9vw, 118px);
+    line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 20px;
+  }
+  h1 .accent { font-style: italic; color: var(--accent); }
+  .hero .lede {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(19px, 2.2vw, 25px); color: var(--ink-soft);
+    max-width: 34em; margin-bottom: 44px;
+  }
+  .hero .lede strong { color: var(--ink); font-style: normal; font-weight: 700; }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; font-family: var(--mono);
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 16px 28px; border: 2px solid var(--ink);
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-deep); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  .hero .stamp {
+    position: absolute; right: 24px; top: 96px;
+    width: 128px; height: 128px; border: 2px solid var(--accent); border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--accent); line-height: 1.5;
+    transform: rotate(8deg);
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    border-bottom: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+    overflow: hidden; white-space: nowrap; padding: 12px 0;
+  }
+  .ticker .track { display: inline-block; animation: slide 26s linear infinite; }
+  .ticker span {
+    font-family: var(--serif); font-style: italic; font-size: 17px; margin: 0 26px;
+  }
+  .ticker .dot { color: var(--accent); font-style: normal; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { border-bottom: 1px solid var(--rule); }
+  .section-inner { padding: 84px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 48px; }
+  .sec-num {
+    font-family: var(--serif); font-size: 15px; color: var(--accent); font-style: italic;
+  }
+  .sec-title {
+    font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.5vw, 52px);
+    letter-spacing: -0.01em; line-height: 1.05;
+  }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+  .about-copy p { margin-bottom: 1.4em; font-size: 18px; }
+  .about-copy .drop::first-letter {
+    font-family: var(--serif); float: left; font-size: 64px; line-height: 0.85;
+    padding: 6px 10px 0 0; color: var(--accent);
+  }
+  .pull {
+    border-left: 4px solid var(--accent); padding: 8px 0 8px 28px;
+    font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.4;
+  }
+  .facts { list-style: none; border-top: 2px solid var(--ink); }
+  .facts li {
+    border-bottom: 1px solid var(--rule); padding: 16px 4px;
+    display: flex; justify-content: space-between; gap: 16px;
+  }
+  .facts .k { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); }
+  .facts .v { font-weight: 700; text-align: right; }
+
+  /* stack */
+  .stack-featured { list-style: none; border-top: 2px solid var(--ink); }
+  .stack-featured li {
+    border-bottom: 1px solid var(--ink); display: grid;
+    grid-template-columns: 70px 1fr auto; align-items: baseline; gap: 24px;
+    padding: 26px 4px; transition: background 160ms ease, padding-left 160ms ease;
+  }
+  .stack-featured li:hover { background: #efe8da; padding-left: 18px; }
+  .stack-featured .idx { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 18px; }
+  .stack-featured .name { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.01em; }
+  .stack-featured .note { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+  .stack-rest { margin-top: 40px; }
+  .stack-rest .label {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--ink-soft); margin-bottom: 14px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips span {
+    border: 1px solid var(--ink); padding: 7px 14px; font-family: var(--mono); font-size: 13px;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .chips span:hover { background: var(--ink); color: var(--paper); }
+
+  /* work */
+  .work-index { list-style: none; border-top: 2px solid var(--ink); }
+  .work-index li { border-bottom: 1px solid var(--ink); }
+  .work-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline;
+    padding: 34px 4px; text-decoration: none;
+    transition: background 160ms ease, padding-left 160ms ease;
+  }
+  .work-row:hover { background: #efe8da; padding-left: 18px; }
+  .work-row h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 3vw, 36px); letter-spacing: -0.01em; display: inline; }
+  .work-row:hover h3 { color: var(--accent); }
+  .work-row .arrow { font-family: var(--serif); font-size: 28px; color: var(--ink); transition: transform 160ms ease, color 160ms ease; }
+  .work-row:hover .arrow { transform: translate(6px, -4px); color: var(--accent); }
+  .work-meta { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+  .work-meta span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+  .work-desc { margin-top: 12px; max-width: 46em; color: var(--ink-soft); display: none; }
+  .work-row:hover + .work-desc, li:target .work-desc { display: block; }
+
+  /* experience */
+  .xp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .xp-card { border: 2px solid var(--ink); padding: 36px; position: relative; }
+  .xp-card::after {
+    content: "NOV 2021 — JUN 2026"; position: absolute; top: -16px; right: 24px;
+    background: var(--paper); padding: 0 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .xp-card h3 { font-family: var(--serif); font-size: 28px; margin-bottom: 4px; }
+  .xp-card .co { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 18px; }
+  .xp-card ul { margin-left: 20px; color: var(--ink-soft); }
+  .xp-card li { margin-bottom: 8px; }
+
+  /* contact */
+  .contact { text-align: center; border-bottom: none; }
+  .contact .section-inner { padding: 104px 0; }
+  .contact .sec-title { margin-bottom: 20px; }
+  .contact .hint { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-soft); margin-bottom: 40px; }
+  .email-big {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(28px, 5vw, 58px); letter-spacing: -0.02em;
+    text-decoration: none; border-bottom: 3px solid var(--accent);
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .email-big:hover { color: var(--accent); }
+  .copy-btn {
+    margin-top: 28px; font-family: var(--mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.1em; border: 2px solid var(--ink); background: transparent;
+    color: var(--ink); padding: 12px 22px; cursor: pointer;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .copy-btn:hover { background: var(--ink); color: var(--paper); }
+  .copy-btn[aria-live] { color: var(--accent); border-color: var(--accent); }
+
+  footer { border-top: 2px solid var(--ink); }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; flex-wrap: wrap; gap: 16px; }
+  .foot .links { display: flex; gap: 24px; }
+  .foot a { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; }
+  .foot a:hover { color: var(--accent); }
+  .foot .fine { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 14px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease, transform 500ms ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ticker .track { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn:hover, .work-row:hover, .stack-featured li:hover { transform: none; box-shadow: none; }
+    .work-row:hover, .stack-featured li:hover { padding-left: 4px; }
+    .work-row:hover .arrow { transform: none; }
+  }
+  @media (max-width: 860px) {
+    .about-grid, .xp-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero .stamp { display: none; }
+    .stack-featured li { grid-template-columns: 48px 1fr; }
+    .stack-featured .note { grid-column: 2; }
+    .nav ul { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Pablo <em>Ibarra</em></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="stamp" aria-hidden="true">Open<br>to<br>work</div>
+      <p class="kicker">Portfolio <b>№ 05</b> — Software Developer · Monterrey, MX</p>
+      <h1>Pablo Ibarra,<br>a developer <span class="accent">going deep</span> into AI.</h1>
+      <p class="lede">Software developer with <strong>5+ years</strong> building <strong>quality, maintainable software</strong> — end to end, from web to mobile. Now going <strong>deep into AI</strong>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#work">See the work ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>TypeScript</span><span class="dot">✦</span><span>React</span><span class="dot">✦</span><span>Python</span><span class="dot">✦</span><span>Front-end</span><span class="dot">✦</span><span>AI &amp; LLMs</span><span class="dot">✦</span><span>TypeScript</span><span class="dot">✦</span><span>React</span><span class="dot">✦</span><span>Python</span><span class="dot">✦</span><span>Front-end</span><span class="dot">✦</span><span>AI &amp; LLMs</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="sec-num">№ 01</span><h2 class="sec-title">About</h2></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="drop">I've spent five years turning product ideas into interfaces people actually enjoy using. My core craft is the front end — component systems, performance, accessibility, the details that make a product feel finished. Along the way I've worked close enough to the back end and mobile to ship features end to end.</p>
+          <p>What pulls me now is artificial intelligence. I've been learning Python and the applied side of ML and LLMs, and I want my next chapter to be where thoughtful interfaces meet intelligent systems. I bring the front-end rigor most AI teams are missing.</p>
+          <p class="pull">"The best AI product is the one people barely notice they're using."</p>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Role</span><span class="v">Software Developer</span></li>
+          <li><span class="k">Experience</span><span class="v">5 years</span></li>
+          <li><span class="k">Core</span><span class="v">Front-end</span></li>
+          <li><span class="k">Also</span><span class="v">Back-end · Mobile · AI</span></li>
+          <li><span class="k">Focus</span><span class="v">AI &amp; LLM apps</span></li>
+          <li><span class="k">Based</span><span class="v">Monterrey, NL · Remote</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="sec-num">№ 02</span><h2 class="sec-title">Stack</h2></div>
+      <ul class="stack-featured">
+        <li><span class="idx">i.</span><span class="name">TypeScript</span><span class="note">daily driver</span></li>
+        <li><span class="idx">ii.</span><span class="name">React</span><span class="note">5 yrs shipping</span></li>
+        <li><span class="idx">iii.</span><span class="name">Python</span><span class="note">AI &amp; tooling</span></li>
+      </ul>
+      <div class="stack-rest">
+        <p class="label">Also in the toolbox</p>
+        <div class="chips">
+          <span>JavaScript</span><span>Node.js</span><span>React Native</span><span>CSS / Sass</span><span>SQL</span><span>Git</span><span>REST &amp; GraphQL</span><span>Playwright</span><span>n8n · automation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="sec-num">№ 03</span><h2 class="sec-title">Selected work</h2></div>
+      <ul class="work-index">
+        <li>
+          <a class="work-row" href="#work">
+            <span><h3>Nimbus</h3></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="work-meta"><span>Web app</span><span>AI · Productivity</span><span>2024</span></div>
+          <p class="work-desc">An AI-assisted note workspace: local-first editor with semantic search over your own notes. React front end, Python inference service.</p>
+        </li>
+        <li>
+          <a class="work-row" href="#work">
+            <span><h3>FlowBoard</h3></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="work-meta"><span>SaaS dashboard</span><span>Team tooling</span><span>2023</span></div>
+          <p class="work-desc">Kanban planning tool for small teams, built with React and TypeScript, with real-time sync and a custom drag-and-drop engine.</p>
+        </li>
+        <li>
+          <a class="work-row" href="#work">
+            <span><h3>Pulse</h3></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="work-meta"><span>Mobile</span><span>Health</span><span>2023</span></div>
+          <p class="work-desc">Habit-tracking app in React Native with offline-first storage and playful, feedback-rich interactions.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="xp">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="sec-num">№ 04</span><h2 class="sec-title">Experience</h2></div>
+      <div class="xp-grid">
+        <div class="xp-card">
+          <h3>Front End Developer</h3>
+          <p class="co">Vinco Orbis</p>
+          <ul>
+            <li>Built and maintained client-facing React + TypeScript interfaces.</li>
+            <li>Owned the component library shared across product teams.</li>
+            <li>Partnered with design and back-end to ship features end to end.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="pull">Five years in production software. One throughline: interfaces that respect the person using them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap section-inner reveal">
+      <span class="sec-num">№ 05</span>
+      <h2 class="sec-title">Let's build something.</h2>
+      <p class="hint">The fastest way to reach me is a plain old email.</p>
+      <a class="email-big" href="mailto:pabloo.ibarra98@gmail.com">pabloo.ibarra98@gmail.com</a>
+      <br>
+      <button class="copy-btn" id="copyEmail" type="button" aria-live="polite">Copy email</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fine">Designed &amp; built by Pablo Ibarra — set in ink, 2025.</span>
+    <div class="links">
+      <a href="https://github.com/PabloIb21">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/pablo-ibarra21/">LinkedIn ↗</a>
+      <a href="mailto:pabloo.ibarra98@gmail.com">Email ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveals: fade in sections once, gently.
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Copy email button
+  (function () {
+    var btn = document.getElementById("copyEmail");
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText("pabloo.ibarra98@gmail.com").then(function () {
+        btn.textContent = "Copied ✓";
+        setTimeout(function () { btn.textContent = "Copy email"; }, 2000);
+      }).catch(function () {
+        btn.textContent = "pabloo.ibarra98@gmail.com";
+      });
+    });
+  })();
+</script>
+</body>
+</html>

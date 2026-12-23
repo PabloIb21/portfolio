@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Ibarra — Software Developer · Studio Dark</title>
+<style>
+  :root {
+    --bg: #0c0e0d;
+    --bg-raised: #121514;
+    --line: #262b29;
+    --text: #e6e4dc;
+    --text-dim: #8f9188;
+    --accent: #c9f24b;      /* phosphor lime */
+    --accent-ink: #1a2205;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 72px 72px;
+    background-attachment: fixed;
+  }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+  .mono-label {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.16em; color: var(--text-dim);
+  }
+
+  /* ---------- nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(12, 14, 13, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav .prompt { font-family: var(--mono); font-size: 14px; color: var(--text-dim); }
+  .nav .prompt b { color: var(--accent); font-weight: 400; }
+  .nav ul { list-style: none; display: flex; gap: 26px; }
+  .nav a {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.14em; text-decoration: none; color: var(--text-dim);
+    transition: color 140ms ease;
+  }
+  .nav a:hover { color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero-inner { padding: 110px 0 96px; }
+  .hero .cursor-line { font-family: var(--mono); font-size: 14px; color: var(--text-dim); margin-bottom: 30px; }
+  .hero .cursor-line .p { color: var(--accent); }
+  h1 {
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(52px, 8.5vw, 104px);
+    line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 28px;
+  }
+  h1 .dim { color: var(--text-dim); font-weight: 700; }
+  .typed {
+    font-family: var(--mono); font-size: clamp(16px, 2vw, 21px);
+    color: var(--text); min-height: 2.4em; max-width: 34em; margin-bottom: 48px;
+  }
+  .typed .cur {
+    display: inline-block; width: 0.55em; height: 1.15em;
+    background: var(--accent); vertical-align: text-bottom;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.12em; text-decoration: none; padding: 15px 26px;
+    border: 1px solid var(--line); transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  .btn-primary:hover { background: #d8ff66; }
+  .btn-ghost { color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-strip {
+    display: flex; gap: 0; border: 1px solid var(--line); margin-top: 72px;
+  }
+  .hero-strip div {
+    flex: 1; padding: 18px 20px; border-right: 1px solid var(--line);
+  }
+  .hero-strip div:last-child { border-right: none; }
+  .hero-strip .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-dim); display: block; margin-bottom: 6px; }
+  .hero-strip .v { font-family: var(--mono); font-size: 15px; color: var(--text); }
+
+  /* ---------- sections ---------- */
+  section { border-bottom: 1px solid var(--line); }
+  .section-inner { padding: 88px 0; }
+  .sec-head { display: flex; align-items: center; gap: 18px; margin-bottom: 52px; }
+  .sec-head .hash { font-family: var(--mono); color: var(--accent); font-size: 15px; }
+  .sec-title { font-weight: 800; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.02em; line-height: 1.05; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; }
+  .about-copy p { margin-bottom: 1.4em; color: #c9c8c0; }
+  .about-copy strong { color: var(--text); }
+  .quotebox {
+    border-left: 2px solid var(--accent); padding: 6px 0 6px 24px;
+    font-family: var(--mono); font-size: 17px; line-height: 1.6; color: var(--accent);
+    margin-top: 32px;
+  }
+  .statgrid { border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; }
+  .statgrid div { padding: 26px 24px; border-bottom: 1px solid var(--line); }
+  .statgrid div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .statgrid div:nth-last-child(-n+2) { border-bottom: none; }
+  .statgrid .num { font-size: 34px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .statgrid .lab { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-dim); margin-top: 4px; }
+
+  /* stack */
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stack-card {
+    background: var(--bg-raised); border: 1px solid var(--line); padding: 30px 26px;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .stack-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .stack-card .idx { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+  .stack-card h3 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 8px; }
+  .stack-card p { color: var(--text-dim); font-size: 15px; margin-bottom: 18px; }
+  .stack-card .tags span {
+    display: inline-block; font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+    border: 1px solid #3a4218; padding: 4px 10px; margin: 0 6px 6px 0;
+  }
+  .stack-rest { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .stack-rest .tok { font-family: var(--mono); font-size: 14px; color: var(--text-dim); }
+  .stack-rest .tok::before { content: "~ "; color: var(--accent); }
+
+  /* work */
+  .repo-list { display: grid; gap: 18px; }
+  .repo {
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+    background: var(--bg-raised); border: 1px solid var(--line); padding: 30px 30px;
+    text-decoration: none; transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .repo:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .repo h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .repo h3 .hint { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--text-dim); margin-left: 10px; }
+  .repo p { color: var(--text-dim); font-size: 15px; max-width: 40em; }
+  .repo .meta { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 14px; display: flex; gap: 20px; }
+  .repo .go { font-family: var(--mono); color: var(--text-dim); font-size: 20px; transition: color 140ms ease, transform 140ms ease; }
+  .repo:hover .go { color: var(--accent); transform: translate(4px, -3px); }
+
+  /* xp */
+  .xp-log { font-family: var(--mono); font-size: 15px; }
+  .xp-entry {
+    display: grid; grid-template-columns: 90px 1fr; gap: 24px;
+    border: 1px solid var(--line); background: var(--bg-raised); padding: 30px;
+  }
+  .xp-entry .hash { color: var(--accent); }
+  .xp-entry .head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+  .xp-entry h3 { font-family: var(--sans); font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+  .xp-entry .co { font-family: var(--mono); font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+  .xp-entry ul { margin: 8px 0 0 20px; color: var(--text-dim); font-family: var(--sans); }
+  .xp-entry li { margin-bottom: 6px; }
+
+  /* contact */
+  .contact .section-inner { text-align: center; padding: 110px 0; }
+  .contact .bash { font-family: var(--mono); color: var(--text-dim); font-size: 15px; margin-bottom: 18px; }
+  .contact .bash .p { color: var(--accent); }
+  .contact h2 { font-size: clamp(34px, 5vw, 60px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .contact .hint { color: var(--text-dim); margin-bottom: 40px; }
+  .email-box {
+    display: inline-block; font-family: var(--mono); font-size: clamp(16px, 2.6vw, 24px);
+    border: 1px solid var(--line); background: var(--bg-raised); padding: 22px 30px;
+    text-decoration: none; transition: border-color 140ms ease, color 140ms ease;
+  }
+  .email-box:hover { border-color: var(--accent); color: var(--accent); }
+  .email-box .at { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; flex-wrap: wrap; gap: 14px; }
+  .foot .links { display: flex; gap: 22px; }
+  .foot a { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none; color: var(--text-dim); }
+  .foot a:hover { color: var(--accent); }
+  .foot .fine { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 480ms ease, transform 480ms ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .typed .cur { animation: none; opacity: 1; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn:hover, .repo:hover, .stack-card:hover { transform: none; }
+  }
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .stack-grid { grid-template-columns: 1fr; }
+    .hero-strip { flex-direction: column; }
+    .hero-strip div { border-right: none; border-bottom: 1px solid var(--line); }
+    .xp-entry { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <p class="prompt"><b>~/</b>pablo-ibarra <b>$</b> portfolio --run</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#xp">XP</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <p class="cursor-line"><span class="p">$</span> whoami</p>
+      <h1>Pablo Ibarra<span class="dim">.<br>Software developer.</span></h1>
+      <p class="typed"><span id="typedText"></span><span class="cur" aria-hidden="true"></span></p>
+      <noscript><p class="typed">Software developer with 5+ years building quality, maintainable software — end to end. Now going deep into AI.</p></noscript>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Start a conversation</a>
+        <a class="btn btn-ghost" href="#work">Browse work →</a>
+      </div>
+      <div class="hero-strip" role="list" aria-label="Quick facts">
+        <div role="listitem"><span class="k">Experience</span><span class="v">5 years</span></div>
+        <div role="listitem"><span class="k">Core</span><span class="v">Front-end</span></div>
+        <div role="listitem"><span class="k">Main stack</span><span class="v">TS · React · Python</span></div>
+        <div role="listitem"><span class="k">Focus</span><span class="v">AI &amp; LLM apps</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="hash">// 01</span><h2 class="sec-title">About</h2></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I've spent five years turning product ideas into interfaces people actually enjoy using. My core craft is the <strong>front end</strong> — component systems, performance, accessibility, the details that make a product feel finished. Along the way I've worked close enough to the <strong>back end and mobile</strong> to ship features end to end.</p>
+          <p>What pulls me now is <strong>artificial intelligence</strong>: learning Python and the applied side of ML and LLMs, and aiming my next chapter at the point where thoughtful interfaces meet intelligent systems.</p>
+          <blockquote class="quotebox">"The best AI product is the one people barely notice they're using."</blockquote>
+        </div>
+        <div class="statgrid">
+          <div><div class="num">5</div><div class="lab">Years in production</div></div>
+          <div><div class="num">TS</div><div class="lab">Daily language</div></div>
+          <div><div class="num">3</div><div class="lab">Platforms: web · mobile · server</div></div>
+          <div><div class="num">∞</div><div class="lab">Curiosity for AI</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="hash">// 02</span><h2 class="sec-title">Stack</h2></div>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <span class="idx">01</span>
+          <h3>TypeScript</h3>
+          <p>My daily driver for everything from component libraries to Node services.</p>
+          <div class="tags"><span>types</span><span>refactors</span></div>
+        </div>
+        <div class="stack-card">
+          <span class="idx">02</span>
+          <h3>React</h3>
+          <p>Five years shipping production interfaces, design systems and state architecture.</p>
+          <div class="tags"><span>hooks</span><span>perf</span></div>
+        </div>
+        <div class="stack-card">
+          <span class="idx">03</span>
+          <h3>Python</h3>
+          <p>My way into AI: tooling, data handling and experimentation with LLMs.</p>
+          <div class="tags"><span>llms</span><span>tooling</span></div>
+        </div>
+      </div>
+      <div class="stack-rest">
+        <span class="tok">JavaScript</span><span class="tok">Node.js</span><span class="tok">React Native</span><span class="tok">CSS</span><span class="tok">SQL</span><span class="tok">Git</span><span class="tok">REST &amp; GraphQL</span><span class="tok">Playwright</span><span class="tok">n8n</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="hash">// 03</span><h2 class="sec-title">Selected work</h2></div>
+      <div class="repo-list">
+        <a class="repo" href="#work">
+          <div>
+            <h3>Nimbus <span class="hint">repo · private</span></h3>
+            <p>AI-assisted note workspace: local-first editor with semantic search over your own notes.</p>
+            <div class="meta"><span>▲ React</span><span>▲ TypeScript</span><span>▲ Python</span></div>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="repo" href="#work">
+          <div>
+            <h3>FlowBoard <span class="hint">repo · public</span></h3>
+            <p>Kanban planning tool for small teams with real-time sync and a custom drag-and-drop engine.</p>
+            <div class="meta"><span>▲ React</span><span>▲ TypeScript</span></div>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="repo" href="#work">
+          <div>
+            <h3>Pulse <span class="hint">repo · public</span></h3>
+            <p>Habit-tracking app with offline-first storage and playful, feedback-rich interactions.</p>
+            <div class="meta"><span>▲ React Native</span><span>▲ TypeScript</span></div>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="xp">
+    <div class="wrap section-inner reveal">
+      <div class="sec-head"><span class="hash">// 04</span><h2 class="sec-title">Experience</h2></div>
+      <div class="xp-log">
+        <div class="xp-entry">
+          <span class="hash" aria-hidden="true">a1b2c3</span>
+          <div>
+            <div class="head"><h3>feat: front-end dev @ Vinco Orbis</h3><span class="co">nov 2021 — jun 2026</span></div>
+            <ul>
+              <li>Built and maintained client-facing React + TypeScript interfaces.</li>
+              <li>Owned the component library shared across product teams.</li>
+              <li>Partnered with design and back-end to ship features end to end.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap section-inner reveal">
+      <p class="bash"><span class="p">$</span> contact --now</p>
+      <h2>Let's build something.</h2>
+      <p class="hint">Open to software and AI-adjacent roles — remote, or Monterrey, MX.</p>
+      <a class="email-box" href="mailto:pabloo.ibarra98@gmail.com">pabloo.ibarra98<span class="at">@</span>gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fine">© 2025 Pablo Ibarra — compiled by hand, no template.</span>
+    <div class="links">
+      <a href="https://github.com/PabloIb21">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/pablo-ibarra21/">LinkedIn ↗</a>
+      <a href="mailto:pabloo.ibarra98@gmail.com">Email ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Typing effect: runs once, then leaves the sentence standing.
+  (function () {
+    var el = document.getElementById("typedText");
+    if (!el) return;
+    var text = "Software developer with 5+ years building quality, maintainable software — end to end. Now going deep into AI.";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.textContent = text; return; }
+    var i = 0;
+    function tick() {
+      el.textContent = text.slice(0, i);
+      i++;
+      if (i <= text.length) { setTimeout(tick, 22 + Math.random() * 30); }
+    }
+    // start when the hero is visible
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { io.disconnect(); setTimeout(tick, 400); }
+      }, { threshold: 0.4 });
+      io.observe(document.querySelector(".hero"));
+    } else { tick(); }
+  })();
+
+  // Scroll reveals
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

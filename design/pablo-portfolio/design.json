@@ -1,0 +1,76 @@
+{
+  "title": "Pablo Ibarra — portfolio",
+  "brief": "Bold, professional one-page portfolio for Pablo Ibarra, software developer (5 yrs, front-end core, TypeScript/React/Python, aiming at AI). Bilingual EN/ES in the final implementation; artboards shown in English. Sections agreed with the user: hero, about, stack, selected work, experience (Vinco Orbis), contact. Animations striking but never annoying; no generic AI-made look.",
+  "artboards": [
+    {
+      "file": "01-ink-editorial.html",
+      "title": "Ink & Paper Editorial",
+      "tradeoff": "Print-magazine confidence with serif display type and one vermillion accent; feels human and crafted, but less 'tech-native' at first glance.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-studio-dark.html",
+      "title": "Studio Dark",
+      "tradeoff": "Says 'developer' instantly: near-black, mono details, one typing line and repo cards; the calmest motion of the three, but dark themes are common among devs.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-poster-color.html",
+      "title": "Color Poster — Cobalt/Yellow",
+      "tradeoff": "Loudest and most memorable: full-bleed cobalt/yellow/red bands, marquee tickers and hard shadows; the boldest choice, with the most visual risk.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-poster-sun.html",
+      "title": "Color Poster — Sun & Steel",
+      "tradeoff": "Same poster structure in burnt orange and deep teal: warmer, industrial energy without clichés; calmer than cobalt, slightly less electric.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "05-poster-rosa.html",
+      "title": "Color Poster — Rosa Mexicano",
+      "tradeoff": "Modern-Mexican poster identity (rosa mexicano + amarillo + negro): unmistakably personal; the loudest brand statement, may read bold to conservative employers.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "06-poster-verde.html",
+      "title": "Color Poster — Verde & Guinda",
+      "tradeoff": "Dark green + guinda with a warm gold accent: elegant, natural and sober; the most sophisticated palette, but the least loud of the posters.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "07-poster-pi-monogram.html",
+      "title": "Color Poster — Monogram PI",
+      "tradeoff": "Chosen cobalt/yellow poster with a giant outlined 'PI' monogram in the hero instead of the circle: a personal signature, subtle to the point of barely noticeable.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "08-poster-rays.html",
+      "title": "Color Poster — Rays",
+      "tradeoff": "Chosen cobalt/yellow poster with diagonal yellow rays in the hero instead of the circle: kinetic poster energy; competes slightly with the headline.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "09-poster-neural.html",
+      "title": "Color Poster — Neural Net",
+      "tradeoff": "Chosen poster with a subtle neural-network constellation in the hero (nodes + edges, softly pulsing): says 'AI' at first glance; a bit more literal than the abstract shapes.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "10-poster-circuit.html",
+      "title": "Color Poster — Circuit",
+      "tradeoff": "Chosen poster with stepped circuit-board traces running through the hero: engineering feel with a tech edge; quieter than the neural net, less explicitly 'AI'.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
