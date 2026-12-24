@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arreglé el retrieval y el agente no mejoró — Pablo Ibarra</title>
+  <meta name="description" content="Un arreglo de retrieval de manual, medido de extremo a extremo a través del agente, que movió la métrica del producto exactamente cero">
+  <meta property="og:title" content="Arreglé el retrieval y el agente no mejoró — Pablo Ibarra">
+  <meta property="og:description" content="Un arreglo de retrieval de manual, medido de extremo a extremo a través del agente, que movió la métrica del producto exactamente cero">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <header class="blog-head">
+    <a class="brand" href="../index.html">Pablo Ibarra <span class="sq" aria-hidden="true">■</span></a>
+    <a class="lang-btn" href="i-fixed-retrieval-and-the-agent-did-not-improve.html">EN</a>
+  </header>
+  <main class="post">
+    <h1>Arreglé el retrieval y el agente no mejoró</h1>
+    <p class="subtitle">Un arreglo de retrieval de manual, medido de extremo a extremo a través del agente, que movió la métrica del producto exactamente cero</p>
+    <p class="meta">24 de diciembre de 2026 · 6 min de lectura · retrieval · evaluation · rag · cfdi-copilot</p>
+    <article>
+<p>Mi evaluación de retrieval decía que la mitad léxica de la búsqueda híbrida estaba rota: 66 de mis 85 preguntas doradas no encontraban nada. Implementé el arreglo de manual, volví a correr todo el pipeline y lo medí de extremo a extremo a través del agente. La corrección pasó de 0.812 a 0.812.</p>
+<p>Cero. Esto es lo que me enseñó sobre disciplina de evaluación.</p>
+<h2>La mitad rota</h2>
+<p><a href="https://github.com/PabloIb21/cfdi-copilot">cfdi-copilot</a> es un agente de preguntas y respuestas con grounding sobre la documentación oficial de facturación CFDI/SAT de México — 418 pasajes en Postgres + pgvector, retrieval híbrido que fusiona BM25-en-Postgres con búsqueda vectorial vía RRF (k=60). Ambas mitades corren en cada consulta.</p>
+<p>La evaluación de retrieval mide el recall de los chunks dorados sobre las 85 preguntas respondibles del golden set, y la mitad léxica estaba francamente débil:</p>
+<table>
+<thead>
+<tr>
+<th>sistema</th>
+<th>recall@10</th>
+<th>recall@20</th>
+<th>MRR@10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>léxico (BM25, spanish)</td>
+<td>0.129</td>
+<td>0.129</td>
+<td>0.118</td>
+</tr>
+<tr>
+<td>vectorial (qwen3-embedding-8b, 1024d)</td>
+<td>0.894</td>
+<td>0.965</td>
+<td>0.538</td>
+</tr>
+<tr>
+<td>híbrido (RRF k=60)</td>
+<td><strong>0.894</strong></td>
+<td><strong>0.965</strong></td>
+<td><strong>0.546</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La causa era precisa: <code>plainto_tsquery</code> une todos los tokens con AND. Una pregunta real en español — diez o más palabras de contenido — se convierte en una conjunción que ningún pasaje individual satisface, así que 66/85 preguntas no encontraron nada y el recall@10 léxico se quedó en 0.129 contra el 0.894 de la mitad vectorial. El arreglo de manual era <code>websearch_to_tsquery</code>, que en lugar de AND une los tokens de la consulta con OR. Estándar, bien documentado, obviamente correcto en la capa de retrieval.</p>
+<h2>Midiéndolo de la única manera que cuenta</h2>
+<p>Aquí es donde dan ganas de parar: desplegar el arreglo, recorrer la evaluación de retrieval, ver subir el recall léxico, hacer ship. Yo no hice eso. La métrica de retrieval es un proxy; el producto son las respuestas del agente, calificadas por un LLM-as-judge (minimax-m3, separado del modelo que responde glm-5.3, anclado a puntos clave etiquetados). Así que el arreglo websearch entró y la <em>evaluación completa del agente</em> corrió sobre el mismo golden set, mismo corpus, mismo juez, mismas reglas de calificación.</p>
+<p>Cada fila de abajo es una corrida completa:</p>
+<table>
+<thead>
+<tr>
+<th>corrida</th>
+<th>config</th>
+<th>corrección</th>
+<th>tokens/caso</th>
+<th>Δ corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t6-base</td>
+<td>glm-5.3, k=5</td>
+<td><strong>0.812</strong></td>
+<td>10,524</td>
+<td>—</td>
+</tr>
+<tr>
+<td>t6-websearch</td>
+<td>lexical=websearch</td>
+<td>0.812</td>
+<td>10,896</td>
+<td>+0.000</td>
+</tr>
+<tr>
+<td>t6-flash</td>
+<td>glm-5.3-flash</td>
+<td>0.729</td>
+<td>8,546</td>
+<td>−0.082</td>
+</tr>
+<tr>
+<td>t6-k3</td>
+<td>glm-5.3, k=3</td>
+<td>0.835*</td>
+<td>10,044</td>
+<td>+0.024</td>
+</tr>
+</tbody>
+</table>
+<p>* ruido: 21 veredictos por caso cambiaron en ese delta; se quedó k=5.</p>
+<p>La fila flash juega el papel para el que existe — ayudarte a decidir — : el modelo más pequeño cuesta 8.2 puntos de corrección por −21% de tokens de entrada, −67% de tokens de salida y −39% de latencia. Pero la fila que importa aquí es websearch: una mejora de retrieval real y verificada que cambió la corrección del agente exactamente nada.</p>
+<h2>El giro: rotación debajo de una media plana</h2>
+<p>El 0.812 plano esconde movimiento. Comparando las corridas base y websearch caso por caso, 27/85 veredictos por caso cambiaron — 13 a peor, 14 a mejor. Mismo modelo, mismo corpus, mismo juez, mismas reglas; el agregado es idéntico y casi un tercio de los veredictos individuales no coinciden.</p>
+<p>Eso es pura varianza entre corridas de LLM. El agente es no determinista, el juez es no determinista, y la superficie por caso entre dos corridas es ruidosa aunque la distribución sea estable. La media no la puede ver; solo la rotación puede. Así que la manera honesta de leer estas tablas es: los deltas de una sola corrida por debajo de ~0.03 están dentro de la varianza entre corridas, y cualquier afirmación de antes/después necesita la rotación por caso reportada junto a las medias, no solo el número titular. Por eso también la fila k=3, +0.024, no se adoptó — 21 veredictos cambiados bajo un delta más pequeño que el piso de ruido no son evidencia de mejora; k=5 se quedó.</p>
+<p>Las rebanadas pequeñas se mueven igual si las dejas: el conjunto held-out son 12 preguntas, y la corrida flash sacó 0.917 en él — <em>más alto</em> que el 0.875 de la base — mientras sacaba 8.2 puntos menos en el total. Nunca narres una rebanada de 12 casos contra una de 85.</p>
+<h2>Lección uno: la métrica del subsistema mintió sobre dónde estaban los fallos</h2>
+<p>¿Por qué un arreglo de retrieval genuino no movió al agente? Porque la mitad vectorial de la búsqueda híbrida ya cargaba el recall: 0.894 recall@10, 0.965 recall@20. El chunk dorado estaba frente al contexto del modelo en la abrumadora mayoría de los casos, por la vía vectorial. La mitad léxica estaba rota, sí — pero no era el cuello de botella. Los fallos reales del agente viven aguas abajo, en la síntesis y la citación: respuestas que tenían el pasaje correcto y torcieron los puntos clave, respuestas parciales, ocasionalmente un veredicto inconcluso del juez contado como cero.</p>
+<p>Las métricas de retrieval me dijeron dónde era débil el retrieval. No me dijeron que el producto era débil <em>por el retrieval</em>. Solo el número de extremo a extremo podía decirlo, y dijo que no.</p>
+<h2>Lección dos: reporta el cambio que NO adoptaste</h2>
+<p>El arreglo de <code>websearch_to_tsquery</code> funciona, está implementado y no está en producción — y la tabla de antes/después documenta exactamente eso, con el delta en cero. Creo que esa fila vale más que una ganancia de cien puntos de corrección afirmada a lo loco. Es la diferencia entre una suite de evaluación que existe para confirmar lo que construiste y una que existe para decidir qué haces ship. Los resultados negativos también son evidencia. Si tu post, tu README o tu reporte solo contienen los cambios que adoptaste, tus lectores deberían preguntarse qué más corriste.</p>
+<h2>Límites</h2>
+<p>Todos estos son números de una sola corrida por configuración, sin repetición ni estimación de varianza; el juez está anclado a los puntos clave etiquetados del golden set y no está calibrado contra revisión humana independiente — limitaciones documentadas en cada reporte, no notas al pie que esté escondiendo. El 0.812 de referencia aguantó a 0.875 en los 12 casos held-out, que es lo más parecido que tengo a una verificación fuera de muestra.</p>
+<h2>La lección</h2>
+<p>Cuando mejoras un subsistema y la métrica del producto no se mueve, aprendiste dos cosas por el precio de una corrida: el subsistema no era el cuello de botella, y tu pipeline de medición es lo suficientemente honesto para decírtelo. Arregla lo que la métrica de extremo a extremo inculpa, no lo que la métrica del subsistema avergüenza. Y cuando publiques el resultado, publica la fila plana, los veredictos volteados y el cambio que rechazaste — <a href="https://github.com/PabloIb21/cfdi-copilot">el repo</a> lo tiene todo, reportes y artefactos, exactamente como corrió.</p>
+    </article>
+  </main>
+  <footer class="blog-foot">
+    <div class="foot-links">
+      <a href="index.html">← Todos los posts</a>
+      <a href="../index.html">← Portafolio</a>
+    </div>
+  </footer>
+</body>
+</html>
