@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system — Pablo / Color Poster</title>
+<style>
+  :root{--ink:#101010;--paper:#f2ede3;--blue:#2b3ff2;--blue-deep:#1f2fc0;--yellow:#ffd93b;--red:#ff4b2e;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);padding:48px}
+  h1{font-size:48px;margin:0 0 8px;text-transform:uppercase;letter-spacing:-1px}
+  .sub{font-family:var(--mono);font-size:13px;margin-bottom:40px}
+  h2{font-size:20px;text-transform:uppercase;border-top:4px solid var(--ink);padding-top:10px;margin-top:40px}
+  .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .sw div{border:2px solid var(--ink);height:90px;display:flex;align-items:flex-end;padding:6px;font-family:var(--mono);font-size:11px;background:#fff}
+  .sw b{display:block;height:60px}
+  .scale p{margin:4px 0}
+  .scale .t1{font-size:40px;font-weight:800;text-transform:uppercase}
+  .scale .t2{font-size:24px;font-weight:700}
+  .scale .t3{font-size:16px}
+  .scale .mono{font-family:var(--mono);font-size:13px}
+  .comp{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn{background:var(--blue);color:#fff;border:2px solid var(--ink);padding:12px 24px;font:700 16px var(--sans);cursor:pointer}
+  .btn:hover{background:var(--blue-deep)}
+  .btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .chip{background:var(--yellow);border:2px solid var(--ink);padding:6px 12px;font:600 13px var(--mono)}
+  .alert{border:4px solid var(--red);padding:12px 18px;font-weight:600}
+  .band{background:var(--blue);color:#fff;padding:6px 18px;text-transform:uppercase;font-weight:800}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+  <h1>Color Poster</h1>
+  <p class="sub">design/system.md — tokens from styles.css (portfolio, chosen direction 03-poster-color)</p>
+
+  <h2>Colores</h2>
+  <div class="sw">
+    <div><b style="background:var(--ink)"></b>--ink #101010</div>
+    <div><b style="background:var(--paper)"></b>--paper #f2ede3</div>
+    <div><b style="background:var(--blue)"></b>--blue #2b3ff2</div>
+    <div><b style="background:var(--blue-deep)"></b>--blue-deep #1f2fc0</div>
+    <div><b style="background:var(--yellow)"></b>--yellow #ffd93b</div>
+    <div><b style="background:var(--red)"></b>--red #ff4b2e</div>
+  </div>
+
+  <h2>Tipografía</h2>
+  <div class="scale">
+    <p class="t1">Título Poster — 40/800/uppercase</p>
+    <p class="t2">Encabezado de sección — 24/700</p>
+    <p class="t3">Cuerpo — 16px, medida cómoda, 1.5 línea.</p>
+    <p class="mono">Identificadores: guia-llenado::0069 · RFC XAXX010101000</p>
+  </div>
+
+  <h2>Componentes base</h2>
+  <div class="comp">
+    <button class="btn" type="button">Enviar pregunta</button>
+    <span class="chip">Guía de llenado · p. 57</span>
+    <span class="band">Banda estructural</span>
+    <span class="alert">Estado de rechazo (solo --red)</span>
+  </div>
+
+  <h2>Reglas</h2>
+  <p>Bordes duros (sin radios), superficies planas (sin sombras), reglas gruesas y bandas de color como separadores estructurales. <code>--yellow</code> para resaltados y chips de cita; <code>--red</code> reservado para estados de error/rechazo; mono para identificadores.</p>
+</body>
+</html>

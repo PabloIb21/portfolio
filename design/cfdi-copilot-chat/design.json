@@ -1,0 +1,28 @@
+{
+  "title": "CFDI Copilot — chat UI redesign",
+  "brief": "Redesign of the cfdi-copilot chat interface (T7's web/ UI): a grounded Q&A agent over Mexico's official CFDI/SAT docs. The UI must make its three differentiators visible: live agent steps, citations that open the official passage, and honest abstention when the corpus has no answer. Audience: Mexican taxpayers and accountants; secondary: the engineers/hiring managers who will judge the product. Brand baseline: Pablo's Color Poster system (design/system.md).",
+  "feature": "odd/tasks/cfdi-copilot.md (in the cfdi-copilot repository; canvas cannot link cross-repo — linked from that doc's Log L9)",
+  "artboards": [
+    {
+      "file": "01-poster-brand.html",
+      "title": "Poster Brand",
+      "tradeoff": "Brand-coherent with the portfolio (Color Poster: paper, cobalt bands, yellow chips) — memorable, personal; louder and less conventional for a fiscal tool",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-terminal-ink.html",
+      "title": "Terminal Ink",
+      "tradeoff": "Engineering-console aesthetic: sidebar with live corpus/system stats, mono traces, log-style citations — tells the 'measured system' story; colder for non-technical users",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-paper-footnotes.html",
+      "title": "Paper & Footnotes",
+      "tradeoff": "Documental/legal metaphor: the answer reads like an official memo with superscript footnotes opening the cited passage — highest trust feel, most conservative personality",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
