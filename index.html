@@ -129,17 +129,21 @@
         <div class="band-head"><span class="no">03</span><h2 class="band-title heavy" data-i18n="work_title">Selected work</h2></div>
         <div class="work-rows">
           <div class="work-item">
-            <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-nimbus">
-              <span class="yr">'24</span>
+            <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-cfdi">
+              <span class="yr">'26</span>
               <span>
-                <h3 class="heavy">Nimbus</h3>
-                <span class="disc" data-i18n="work_nimbus_disc">AI · Web app — semantic search over your own notes</span>
+                <h3 class="heavy">cfdi-copilot</h3>
+                <span class="disc" data-i18n="work_cfdi_disc">AI · Grounded Q&A agent over Mexico's official CFDI/SAT docs</span>
               </span>
               <span class="plus" aria-hidden="true">+</span>
             </button>
-            <div class="work-detail" id="detail-nimbus" hidden>
-              <p data-i18n="work_nimbus_desc">An AI-assisted note workspace: local-first editor with semantic search over your own notes. React front end, Python inference service.</p>
-              <div class="work-tags"><span>React</span><span>TypeScript</span><span>Python</span></div>
+            <div class="work-detail" id="detail-cfdi" hidden>
+              <p data-i18n="work_cfdi_desc">A question-answering agent over the official CFDI/SAT invoicing docs: hybrid retrieval (Postgres + pgvector), a bounded tool loop with a mechanical citation validator, a 130-case labeled eval suite (answerable, unanswerable, adversarial) and an LLM-as-judge harness. Correctness 0.812, abstention 0.80, refusal rate 0.95 — measured, not claimed. Python backend, FastAPI, React/TS streaming chat.</p>
+              <p class="work-links">
+                <a href="https://github.com/PabloIb21/cfdi-copilot" target="_blank" rel="noopener">Repo ↗</a>
+                <a href="blog/index.html">Blog ↗</a>
+              </p>
+              <div class="work-tags"><span>Python</span><span>PostgreSQL + pgvector</span><span>React/TS</span></div>
             </div>
           </div>
           <div class="work-item">
