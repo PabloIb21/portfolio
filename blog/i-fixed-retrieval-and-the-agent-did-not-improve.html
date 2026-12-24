@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Fixed Retrieval and the Agent Did Not Improve — Pablo Ibarra</title>
+  <meta name="description" content="A textbook retrieval fix, measured end-to-end through the agent, that moved the product metric by exactly zero">
+  <meta property="og:title" content="I Fixed Retrieval and the Agent Did Not Improve — Pablo Ibarra">
+  <meta property="og:description" content="A textbook retrieval fix, measured end-to-end through the agent, that moved the product metric by exactly zero">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <header class="blog-head">
+    <a class="brand" href="../index.html">Pablo Ibarra <span class="sq" aria-hidden="true">■</span></a>
+    <a class="blog-index-link" href="index.html">Blog</a>
+  </header>
+  <main class="post">
+    <p class="kicker">Blog</p>
+    <h1>I Fixed Retrieval and the Agent Did Not Improve</h1>
+    <p class="subtitle">A textbook retrieval fix, measured end-to-end through the agent, that moved the product metric by exactly zero</p>
+    <p class="meta">December 24, 2026 · 6 min read · retrieval · evaluation · rag · cfdi-copilot</p>
+    <article>
+<p>My retrieval eval said the lexical half of hybrid search was broken: 66 of my 85 golden questions matched nothing at all. I implemented the named fix, re-ran the whole pipeline, and measured it end-to-end through the agent. Correctness went from 0.812 to 0.812.</p>
+<p>Zero. Here's what that taught me about eval discipline.</p>
+<h2>The broken half</h2>
+<p><a href="https://github.com/PabloIb21/cfdi-copilot">cfdi-copilot</a> is a grounded Q&amp;A agent over Mexico's official CFDI/SAT invoicing docs — 418 passages in Postgres + pgvector, hybrid retrieval fusing BM25-in-Postgres with vector search via RRF (k=60). Both halves run on every query.</p>
+<p>The retrieval eval measures recall of gold chunks over the 85 answerable golden questions, and the lexical half was honestly weak:</p>
+<table>
+<thead>
+<tr>
+<th>system</th>
+<th>recall@10</th>
+<th>recall@20</th>
+<th>MRR@10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lexical (BM25, spanish)</td>
+<td>0.129</td>
+<td>0.129</td>
+<td>0.118</td>
+</tr>
+<tr>
+<td>vector (qwen3-embedding-8b, 1024d)</td>
+<td>0.894</td>
+<td>0.965</td>
+<td>0.538</td>
+</tr>
+<tr>
+<td>hybrid (RRF k=60)</td>
+<td><strong>0.894</strong></td>
+<td><strong>0.965</strong></td>
+<td><strong>0.546</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The cause was precise: <code>plainto_tsquery</code> ANDs every token. A real Spanish question — ten-plus content words — becomes a conjunction that no single passage satisfies, so 66/85 questions matched nothing and lexical recall@10 sat at 0.129 against the vector half's 0.894. The named fix was <code>websearch_to_tsquery</code>, which or-tokens the query instead. Standard, well-documented, obviously right at the retrieval layer.</p>
+<h2>Measuring it the only way that counts</h2>
+<p>Here's where it's tempting to stop: deploy the fix, re-run the retrieval eval, watch lexical recall climb, ship. I didn't do that. The retrieval metric is a proxy; the product is the agent's answers, graded by an LLM-as-judge (minimax-m3, model-separated from the answerer glm-5.3, anchored to labeled key points). So the websearch fix went in and the <em>full agent eval</em> ran over the same golden set, same corpus, same judge, same scoring rules.</p>
+<p>Every row below is one full run:</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>config</th>
+<th>correctness</th>
+<th>tokens/case</th>
+<th>Δ correctness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t6-base</td>
+<td>glm-5.3, k=5</td>
+<td><strong>0.812</strong></td>
+<td>10,524</td>
+<td>—</td>
+</tr>
+<tr>
+<td>t6-websearch</td>
+<td>lexical=websearch</td>
+<td>0.812</td>
+<td>10,896</td>
+<td>+0.000</td>
+</tr>
+<tr>
+<td>t6-flash</td>
+<td>glm-5.3-flash</td>
+<td>0.729</td>
+<td>8,546</td>
+<td>−0.082</td>
+</tr>
+<tr>
+<td>t6-k3</td>
+<td>glm-5.3, k=3</td>
+<td>0.835*</td>
+<td>10,044</td>
+<td>+0.024</td>
+</tr>
+</tbody>
+</table>
+<p>* noise: 21 per-case verdicts flipped on that delta; k=5 kept.</p>
+<p>The flash row is the decision aid it exists to be — the smaller model costs 8.2 correctness points for −21% input tokens, −67% output tokens and −39% latency — but the row that matters here is websearch: a real, verified retrieval improvement that changed agent correctness by exactly nothing.</p>
+<h2>The twist: churn underneath a flat mean</h2>
+<p>The flat 0.812 hides motion. Comparing the base and websearch runs case by case, 27/85 per-case verdicts flipped — 13 worse, 14 better. Same model, same corpus, same judge, same scoring rules; the aggregate is identical and nearly a third of the individual verdicts disagree.</p>
+<p>That's pure LLM run-to-run variance. The agent is nondeterministic, the judge is nondeterministic, and the per-case surface between two runs is noisy even when the distribution is stable. The mean can't see it; only the churn can. So the honest way to read these tables is: single-run deltas under ~0.03 are within run-to-run variance, and any before/after claim needs per-case churn reported alongside the means, not just the headline number. This is also why the k=3 row, +0.024, wasn't adopted — 21 flipped verdicts under a delta smaller than the noise floor is not evidence of improvement; k=5 stayed.</p>
+<p>Small slices swing the same way, if you let them: the held-out set is 12 questions, and the flash run scored 0.917 on it — <em>higher</em> than the base's 0.875 — while scoring 8.2 points lower overall. Never narrate a 12-case slice against an 85-case one.</p>
+<h2>Lesson one: the subsystem metric lied about where the failures were</h2>
+<p>Why didn't a genuine retrieval fix move the agent? Because the vector half of hybrid search was already carrying the recall: 0.894 recall@10, 0.965 recall@20. The gold chunk was in front of the model's context in the overwhelming majority of cases, through the vector path. The lexical half was broken, yes — but it wasn't the bottleneck. The agent's actual failures live downstream, in synthesis and citation: answers that had the right passage and fumbled the key points, partial answers, occasionally a judge-inconclusive counted as zero.</p>
+<p>Retrieval metrics told me where retrieval was weak. They didn't tell me the product was weak <em>because of retrieval</em>. Only the end-to-end number could say that, and it said no.</p>
+<h2>Lesson two: report the change you did NOT adopt</h2>
+<p>The <code>websearch_to_tsquery</code> fix works, is implemented, and is not shipped — and the before/after table documents exactly that, with the zero delta. I think that row is worth more than a hundred-point correctness gain claimed loosely. It's the difference between an eval suite that exists to confirm what you built and one that exists to decide what you ship. Negative results are evidence too. If your blog post, README, or report only contains the changes you adopted, your readers should wonder what else you ran.</p>
+<h2>Limits</h2>
+<p>All of these are single-run-per-configuration numbers with no repetition or variance estimate; the judge is anchored to the golden set's labeled key points and not calibrated against independent human review — documented limitations in every run report, not footnotes I'm hiding. The 0.812 baseline held up at 0.875 on the 12 held-out cases, which is the closest thing I have to an out-of-sample check.</p>
+<h2>The lesson</h2>
+<p>When you improve a subsystem and the product metric doesn't move, you've learned two things for the price of one run: the subsystem wasn't the bottleneck, and your measurement pipeline is honest enough to tell you so. Fix the thing the end-to-end metric implicates, not the thing the subsystem metric embarrasses. And when you publish the result, publish the flat row, the flipped verdicts, and the change you rejected — <a href="https://github.com/PabloIb21/cfdi-copilot">the repo</a> has all of it, reports and artifacts, exactly as it ran.</p>
+    </article>
+  </main>
+  <footer class="blog-foot">
+    <a href="index.html">← All posts</a>
+  </footer>
+</body>
+</html>
