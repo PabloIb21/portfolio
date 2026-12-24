@@ -24,6 +24,11 @@ body {
 }
 
 .blog-head {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--paper);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -34,13 +39,12 @@ body {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  border-bottom: 3px solid var(--ink);
 }
 
 .brand {
   font-weight: 700;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .brand .sq { color: var(--yellow); }
@@ -48,7 +52,7 @@ body {
 .blog-nav { display: flex; gap: 24px; }
 .blog-nav a {
   text-decoration: none;
-  color: var(--ink);
+  color: var(--paper);
   opacity: 0.75;
   transition: opacity 140ms ease, color 140ms ease;
 }
@@ -155,16 +159,16 @@ article hr { border: none; border-top: 2px solid var(--ink); margin: 32px 0; }
   color: #9a9a92;
   padding: 30px 32px;
 }
-.foot-links { display: flex; gap: 36px; flex-wrap: wrap; }
+.foot-links { display: flex; gap: 28px; flex-wrap: wrap; }
 .foot-links a {
   color: var(--paper);
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-bottom: 4px solid var(--ink);
+  letter-spacing: 0.1em;
+  border-bottom: 3px solid var(--ink);
   padding: 2px 0;
   transition: color 130ms ease, border-color 130ms ease;
 }
