@@ -38,10 +38,12 @@ POST_TEMPLATE = """<!doctype html>
 <body>
   <header class="blog-head">
     <a class="brand" href="../index.html">Pablo Ibarra <span class="sq" aria-hidden="true">■</span></a>
-    <a class="blog-index-link" href="index.html">Blog</a>
+    <nav class="blog-nav" aria-label="Blog">
+      <a href="index.html">Blog</a>
+      <a href="../index.html">Portfolio</a>
+    </nav>
   </header>
   <main class="post">
-    <p class="kicker">Blog</p>
     <h1>{title}</h1>
     <p class="subtitle">{subtitle}</p>
     <p class="meta">{date_display} · {reading_minutes} min read · {tags}</p>
@@ -69,10 +71,11 @@ INDEX_TEMPLATE = """<!doctype html>
 <body>
   <header class="blog-head">
     <a class="brand" href="../index.html">Pablo Ibarra <span class="sq" aria-hidden="true">■</span></a>
-    <p class="blog-you-are-here">Blog</p>
+    <nav class="blog-nav" aria-label="Blog">
+      <a href="../index.html">Portfolio</a>
+    </nav>
   </header>
   <main class="listing">
-    <p class="kicker">Blog</p>
     <h1>One tradeoff per post,<br>evidence included.</h1>
     <p class="meta">Technical articles in English · español abajo en el proyecto</p>
     <ul class="posts">
