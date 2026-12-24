@@ -6,3 +6,4 @@ desktop.ini
 # Tooling caches
 .atl/
 *.log
+__pycache__/
