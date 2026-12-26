@@ -147,17 +147,21 @@
             </div>
           </div>
           <div class="work-item">
-            <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-flowboard">
-              <span class="yr">'23</span>
+            <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-mcp">
+              <span class="yr">'26</span>
               <span>
-                <h3 class="heavy">FlowBoard</h3>
-                <span class="disc" data-i18n="work_flowboard_disc">SaaS · Kanban for small teams, real-time sync</span>
+                <h3 class="heavy">cfdi-copilot · MCP</h3>
+                <span class="disc" data-i18n="work_mcp_disc">AI · The agent's tools as an MCP server for external agents — measured</span>
               </span>
               <span class="plus" aria-hidden="true">+</span>
             </button>
-            <div class="work-detail" id="detail-flowboard" hidden>
-              <p data-i18n="work_flowboard_desc">Kanban planning tool for small teams, built with React and TypeScript, with real-time sync and a custom drag-and-drop engine.</p>
-              <div class="work-tags"><span>React</span><span>TypeScript</span><span>Node.js</span></div>
+            <div class="work-detail" id="detail-mcp" hidden>
+              <p data-i18n="work_mcp_desc">The same agent's tools exposed as an MCP server (TypeScript, stdio) that external agents like Claude Desktop or OpenCode can call — proxying the FastAPI backend so retrieval stays in one place. Measured with a 45-task tool-use eval: richer tool descriptions made the external agent fetch full passages before citing (0.756→0.889) and refuse honestly outside the corpus (2/5→5/5), at +34% tokens; a k=10 hint was tried and reverted — it traded citation discipline for headline completion. Zero fabricated citations across 135 runs. Includes a public playground: live tool calls, list-price cost per run and full-trace replay.</p>
+              <p class="work-links">
+                <a href="https://github.com/PabloIb21/cfdi-copilot#mcp-layer" target="_blank" rel="noopener">Repo ↗</a>
+                <a href="blog/index.html">Blog ↗</a>
+              </p>
+              <div class="work-tags"><span>TypeScript</span><span>MCP</span><span>FastAPI</span><span>Eval harness</span></div>
             </div>
           </div>
           <div class="work-item">

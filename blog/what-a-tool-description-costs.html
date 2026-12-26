@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What a Tool Description Costs — Pablo Ibarra</title>
+  <meta name="description" content="135 measured runs on an MCP server: +34% tokens bought a disciplined agent">
+  <meta property="og:title" content="What a Tool Description Costs — Pablo Ibarra">
+  <meta property="og:description" content="135 measured runs on an MCP server: +34% tokens bought a disciplined agent">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <header class="blog-head">
+    <a class="brand" href="../index.html">Pablo Ibarra <span class="sq" aria-hidden="true">■</span></a>
+    <a class="lang-btn" href="what-a-tool-description-costs.es.html">ES</a>
+  </header>
+  <main class="post">
+    <h1>What a Tool Description Costs</h1>
+    <p class="subtitle">135 measured runs on an MCP server: +34% tokens bought a disciplined agent</p>
+    <p class="meta">December 26, 2026 · 6 min read · agents · mcp · evaluation · cfdi-copilot</p>
+    <article>
+<p>My agent answers questions about Mexican electronic invoicing with citations to the official SAT documentation. A few weeks ago I stopped assuming that worked and started measuring it. This time the question was different: I had just exposed the agent's three tools — corpus search, passage fetch, citation validation — as an <a href="https://modelcontextprotocol.io">MCP server</a> that external agents like Claude Desktop or OpenCode can call. Before telling anyone "any agent can now use my tools," I wanted to know something almost nobody measures: <strong>does the way you document your tools change how agents use them?</strong></p>
+<p>The honest answer is yes, and not in the direction I expected. Tool descriptions didn't make the answering model smarter. They made it <em>disciplined</em> — and I have the receipts.</p>
+<h2>The setup</h2>
+<p>The server is a thin TypeScript stdio layer that proxies the existing FastAPI backend: one source of truth, zero retrieval logic re-implemented in TS. To measure it, I built a tool-use eval harness over 45 tasks derived verbatim from my <a href="https://github.com/PabloIb21/cfdi-copilot">labeled golden set</a>: 40 answerable CFDI questions with gold passages, plus 5 unanswerable ones the corpus cannot support.</p>
+<p>One detail matters more than any other: <strong>the task prompts carry no tool-use instructions.</strong> No "search first", no "cite your sources." If the prompts taught the agent what to do, I'd be measuring prompt compliance, not tool design. The only steering an external agent ever gets from my server is its three tool descriptions.</p>
+<p>An external, bounded agent loop (glm-5.3, six steps max) whose <em>only</em> tools are the server's runs each task against the live stack. A separate judge model (minimax-m3) grades answers under the same discipline as my agent evals — zero-citation substantive answers fail automatically — plus a mechanical gate that flags any cited passage the tools never surfaced. Fabrication is detectable by construction.</p>
+<p>Three variants, three full runs, adopt or revert strictly by the numbers:</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>variant</th>
+<th>completion</th>
+<th>tool choice</th>
+<th>tokens/run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mcp-base</td>
+<td>descriptions as first written</td>
+<td>0.675</td>
+<td>0.756</td>
+<td>15,545</td>
+</tr>
+<tr>
+<td>mcp-desc</td>
+<td>rich, behavior-explicit descriptions</td>
+<td>0.688</td>
+<td><strong>0.889</strong></td>
+<td>21,201</td>
+</tr>
+<tr>
+<td>mcp-k10</td>
+<td>"use k=10 for broad questions" hint</td>
+<td>0.738</td>
+<td>0.667</td>
+<td>16,459</td>
+</tr>
+</tbody>
+</table>
+<p>"Tool choice" is the metric I care about: searched before answering, fetched the full passage for every chunk it cited, and never cited an id the tools didn't surface.</p>
+<h2>What the descriptions actually bought</h2>
+<p>The adopted variant rewrote the three descriptions to say the quiet part out loud: the search snippet is 280 characters and <em>not enough to support an answer</em>; fetch the full passage before citing anything; validate your citations right before you answer. Common sense, written into the only channel an external agent reads.</p>
+<p>Tool choice jumped from 0.756 to 0.889. The agent started <strong>reading passages in full before citing them</strong>, which is the entire point of a grounded corpus. On the five unanswerable tasks it went from 2/5 honest declines to <strong>5/5</strong> — with the richer contract spelled out, it stopped trying to squeeze an answer out of unrelated snippets and said so.</p>
+<p>And completion? 0.675 → 0.688. Inside the noise of a single run at n=40, which is exactly why I don't adopt on completion. The price of the discipline was <strong>+34% tokens per run</strong> ($0.0253 → $0.0339 at list price): an agent that reads what it cites simply reads more.</p>
+<h2>The row I almost kept</h2>
+<p>The k=10 hint is the uncomfortable one. It <em>raised completion</em> by six points — the headline metric, the one that looks best in a table. And it degraded the metric that matters: tool choice fell to 0.667, because a wider first search tempts the agent into citing from snippets it never fetched.</p>
+<p>That's a regression wearing an improvement's clothes. I reverted it; the hint survives only as an explicit <code>--search-k-hint</code> knob, off by default. If I had optimized for completion, I would have shipped the variant that makes the agent <em>look</em> better while grounding less — the exact failure mode evals exist to catch.</p>
+<h2>Limits, stated plainly</h2>
+<p>One run per variant, so the 1–6pp completion deltas are within noise — my decisions rest on the ±9–13pp tool-choice deltas, not the small ones. The harness's own agent loop is a proxy; a real Claude Desktop session may behave differently. The judge is anchored to my inherited golden labels. Costs are list-price estimates, not bills. Zero fabricated citations across all 135 runs, which I'll take as the structural defenses doing their job.</p>
+<p>The lesson I keep from this: <strong>tool descriptions are an API contract that happens to be prose.</strong> Write them like documentation and agents will skim. Write them like the contract they are — what the tool returns, what it doesn't, what you must do before you answer — and external agents behave more like the careful one you designed.</p>
+<p>The server, the harness, and the before/after artifact are in <a href="https://github.com/PabloIb21/cfdi-copilot">the repo</a>. There's also a playground where the same trace streams live, tool calls and token cost included — the GIF in the README's MCP section is a real session, not a mock.</p>
+    </article>
+  </main>
+  <footer class="blog-foot">
+    <div class="foot-links">
+      <a href="index.es.html">← All posts</a>
+      <a href="../index.html">← Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
